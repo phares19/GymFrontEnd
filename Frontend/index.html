@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ============== SEO META TAGS (dynamically updated by JS) ============== -->
+  <title>IronForge Gym - Transform Your Body, Transform Your Life | Best Gym & Fitness Center</title>
+  <meta name="description" content="Join IronForge Gym! Professional personal training, group fitness classes, state-of-the-art equipment. Start your fitness journey today. Free trial available!">
+  <meta name="keywords" content="gym, fitness, personal training, group classes, weight loss, muscle building, yoga, HIIT, CrossFit, gym near me">
+  <meta name="author" content="GymPro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://gympro.com/ironforge-gym">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gympro.com/ironforge-gym">
+  <meta property="og:title" content="IronForge Gym - Transform Your Body, Transform Your Life">
+  <meta property="og:description" content="Join the #1 rated fitness center. Professional trainers, 50+ weekly classes, state-of-the-art equipment.">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <meta property="og:site_name" content="IronForge Gym">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IronForge Gym - Transform Your Body, Transform Your Life">
+  <meta name="twitter:description" content="Join the #1 rated fitness center. Start your transformation today!">
+  <meta name="twitter:image" content="/assets/og-image.jpg">
+
+  <!-- Structured Data (JSON-LD) - Dynamically injected -->
+  <script id="structured-data" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GymOrFitnessCenter",
+    "name": "IronForge Gym",
+    "description": "Premier fitness center with professional training and group classes",
+    "url": "https://gympro.com/ironforge-gym",
+    "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "127"
+    }
+  }
+  </script>
+
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+</head>
+<body>
+  <!-- ============== LOADING SCREEN ============== -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <p class="loader-text">LOADING POWER...</p>
+    </div>
+  </div>
+
+  <!-- ============== NAVIGATION ============== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <i class="fas fa-dumbbell"></i>
+        <span id="gym-name-nav">IRONFORGE</span>
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#schedule" class="nav-link">Schedule</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="loginBtn" onclick="openModal('loginModal')">Login</button>
+        <button class="btn btn-primary btn-sm" id="joinBtn" onclick="openModal('registerModal')">Join Now</button>
+        <button class="btn btn-primary btn-sm hidden" id="dashboardBtn" onclick="openDashboard()">
+          <i class="fas fa-user"></i> Dashboard
+        </button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============== HERO SECTION ============== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-fire"></i>
+        <span>New Year, New You — 50% Off First Month</span>
+      </div>
+      
+      <h1 class="hero-title" id="hero-title">
+        FORGE YOUR<br>
+        <span class="gradient-text">LEGACY</span>
+      </h1>
+      
+      <p class="hero-subtitle" id="hero-subtitle">
+        Where Champions Are Made. Transform your body, elevate your mind, 
+        and unleash your full potential.
+      </p>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-count="1500">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Active Members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Weekly Classes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="15">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Expert Trainers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="98">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">
+          <i class="fas fa-bolt"></i> Start Your Journey
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="scrollToSection('programs')">
+          <i class="fas fa-play-circle"></i> Explore Programs
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <span>Scroll Down</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ============== MOTTO / ABOUT STRIP ============== -->
+  <section class="motto-strip">
+    <div class="container">
+      <div class="motto-content">
+        <div class="motto-item">
+          <i class="fas fa-fire-flame-curved"></i>
+          <span>PUSH LIMITS</span>
+        </div>
+        <div class="motto-divider"></div>
+        <div class="motto-item">
+          <i class="fas fa-heart-pulse"></i>
+          <span>BUILD STRENGTH</span>
+        </div>
+        <div class="motto-divider"></div>
+        <div class="motto-item">
+          <i class="fas fa-trophy"></i>
+          <span>ACHIEVE GREATNESS</span>
+        </div>
+        <div class="motto-divider"></div>
+        <div class="motto-item">
+          <i class="fas fa-bolt"></i>
+          <span>NEVER QUIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ABOUT SECTION ============== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">WHO WE ARE</span>
+        <h2 class="section-title">More Than A Gym.<br><span class="gradient-text">A Community.</span></h2>
+        <p class="section-desc">Founded with a passion for fitness and a commitment to helping every individual reach their peak potential.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="about-img-wrapper">
+            <div class="about-img-placeholder">
+              <i class="fas fa-dumbbell"></i>
+              <span>Premium Facility</span>
+            </div>
+          </div>
+          <div class="about-experience-badge">
+            <span class="exp-number">10+</span>
+            <span class="exp-text">Years of Excellence</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-medal"></i></div>
+            <div>
+              <h4>World-Class Equipment</h4>
+              <p>State-of-the-art machines and free weights from top brands.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <h4>Expert Coaching</h4>
+              <p>Certified trainers dedicated to your personal fitness journey.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Flexible Hours</h4>
+              <p>Open early mornings to late nights, fitting your schedule.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+            <div>
+              <h4>Holistic Wellness</h4>
+              <p>Nutrition guidance, recovery zones, and mental wellness support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PROGRAMS SECTION ============== -->
+  <section id="programs" class="section programs-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR PROGRAMS</span>
+        <h2 class="section-title">Find Your<br><span class="gradient-text">Perfect Fit</span></h2>
+        <p class="section-desc">From high-intensity workouts to mindful yoga — we've got a program for every goal.</p>
+      </div>
+
+      <div class="programs-grid">
+        <div class="program-card" data-type="strength">
+          <div class="program-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>Strength Training</h3>
+          <p>Build muscle, increase power, and sculpt your physique with expert-guided weight training.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 500-700 cal</span>
+            <span><i class="fas fa-clock"></i> 60 min</span>
+          </div>
+        </div>
+
+        <div class="program-card" data-type="hiit">
+          <div class="program-icon"><i class="fas fa-bolt"></i></div>
+          <h3>HIIT</h3>
+          <p>Torch calories and boost metabolism with our high-intensity interval training sessions.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 600-900 cal</span>
+            <span><i class="fas fa-clock"></i> 45 min</span>
+          </div>
+        </div>
+
+        <div class="program-card" data-type="yoga">
+          <div class="program-icon"><i class="fas fa-spa"></i></div>
+          <h3>Yoga & Flexibility</h3>
+          <p>Improve flexibility, reduce stress, and find inner balance through guided yoga practice.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 200-400 cal</span>
+            <span><i class="fas fa-clock"></i> 60 min</span>
+          </div>
+        </div>
+
+        <div class="program-card" data-type="boxing">
+          <div class="program-icon"><i class="fas fa-hand-fist"></i></div>
+          <h3>Boxing</h3>
+          <p>Learn striking techniques while getting an incredible full-body cardiovascular workout.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 700-1000 cal</span>
+            <span><i class="fas fa-clock"></i> 50 min</span>
+          </div>
+        </div>
+
+        <div class="program-card" data-type="crossfit">
+          <div class="program-icon"><i class="fas fa-person-running"></i></div>
+          <h3>CrossFit</h3>
+          <p>Challenge yourself with varied functional movements performed at high intensity.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 500-800 cal</span>
+            <span><i class="fas fa-clock"></i> 60 min</span>
+          </div>
+        </div>
+
+        <div class="program-card" data-type="spinning">
+          <div class="program-icon"><i class="fas fa-bicycle"></i></div>
+          <h3>Spinning</h3>
+          <p>High-energy indoor cycling sessions with pumping music and motivating instructors.</p>
+          <div class="program-meta">
+            <span><i class="fas fa-fire"></i> 400-600 cal</span>
+            <span><i class="fas fa-clock"></i> 45 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCHEDULE SECTION ============== -->
+  <section id="schedule" class="section schedule-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CLASS SCHEDULE</span>
+        <h2 class="section-title">Weekly<br><span class="gradient-text">Timetable</span></h2>
+        <p class="section-desc">Plan your week with our diverse range of classes.</p>
+      </div>
+
+      <div class="schedule-filters">
+        <button class="filter-btn active" data-day="all">All Days</button>
+        <button class="filter-btn" data-day="Monday">Mon</button>
+        <button class="filter-btn" data-day="Tuesday">Tue</button>
+        <button class="filter-btn" data-day="Wednesday">Wed</button>
+        <button class="filter-btn" data-day="Thursday">Thu</button>
+        <button class="filter-btn" data-day="Friday">Fri</button>
+        <button class="filter-btn" data-day="Saturday">Sat</button>
+        <button class="filter-btn" data-day="Sunday">Sun</button>
+      </div>
+
+      <div class="schedule-grid" id="scheduleGrid">
+        <div class="schedule-loading">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Loading schedule...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PRICING SECTION ============== -->
+  <section id="pricing" class="section pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">MEMBERSHIP PLANS</span>
+        <h2 class="section-title">Invest In<br><span class="gradient-text">Yourself</span></h2>
+        <p class="section-desc">Choose the plan that matches your goals. No hidden fees, cancel anytime.</p>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- Plan: Day Pass -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Day Pass</h3>
+            <p class="pricing-tagline">Try us out</p>
+          </div>
+          <div class="pricing-price">
+            <span class="currency">$</span>
+            <span class="amount">15</span>
+            <span class="period">/day</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Full gym access</li>
+            <li><i class="fas fa-check"></i> Locker room</li>
+            <li><i class="fas fa-check"></i> Towel service</li>
+            <li class="disabled"><i class="fas fa-times"></i> Group classes</li>
+            <li class="disabled"><i class="fas fa-times"></i> Personal training</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="openModal('registerModal')">Get Day Pass</button>
+        </div>
+
+        <!-- Plan: Monthly (Popular) -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">🔥 Most Popular</div>
+          <div class="pricing-header">
+            <h3>Monthly</h3>
+            <p class="pricing-tagline">Best for regulars</p>
+          </div>
+          <div class="pricing-price">
+            <span class="currency">$</span>
+            <span class="amount">49</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Full gym access</li>
+            <li><i class="fas fa-check"></i> All group classes</li>
+            <li><i class="fas fa-check"></i> Locker room & towels</li>
+            <li><i class="fas fa-check"></i> Fitness assessment</li>
+            <li><i class="fas fa-check"></i> Mobile app access</li>
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="openModal('registerModal')">Start Monthly</button>
+        </div>
+
+        <!-- Plan: Annual -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Annual</h3>
+            <p class="pricing-tagline">Save 33%</p>
+          </div>
+          <div class="pricing-price">
+            <span class="currency">$</span>
+            <span class="amount">399</span>
+            <span class="period">/year</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Everything in Monthly</li>
+            <li><i class="fas fa-check"></i> 2 PT sessions/month</li>
+            <li><i class="fas fa-check"></i> Nutrition plan</li>
+            <li><i class="fas fa-check"></i> Priority class booking</li>
+            <li><i class="fas fa-check"></i> Guest passes (4/year)</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="openModal('registerModal')">Go Annual</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TRAINERS SECTION ============== -->
+  <section class="section trainers-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">MEET THE TEAM</span>
+        <h2 class="section-title">Our Expert<br><span class="gradient-text">Trainers</span></h2>
+      </div>
+
+      <div class="trainers-grid">
+        <div class="trainer-card">
+          <div class="trainer-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Mike Johnson</h4>
+          <span class="trainer-specialty">Strength & Conditioning</span>
+          <p>NSCA Certified | 8+ years experience</p>
+          <div class="trainer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Sarah Williams</h4>
+          <span class="trainer-specialty">Yoga & Pilates</span>
+          <p>RYT-500 Certified | 10+ years experience</p>
+          <div class="trainer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>James Rodriguez</h4>
+          <span class="trainer-specialty">Boxing & HIIT</span>
+          <p>Former Pro Boxer | 12+ years experience</p>
+          <div class="trainer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Emily Chen</h4>
+          <span class="trainer-specialty">CrossFit & Nutrition</span>
+          <p>CF-L3 Certified | Sports Dietitian</p>
+          <div class="trainer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TESTIMONIALS SECTION ============== -->
+  <section id="testimonials" class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">COMMUNITY VOICES</span>
+        <h2 class="section-title">What Our Members<br><span class="gradient-text">Say About Us</span></h2>
+        <div class="testimonial-rating-summary" id="ratingsSummary">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span class="rating-text">4.8 out of 5 — Based on <strong>127+</strong> reviews</span>
+        </div>
+      </div>
+
+      <div class="testimonials-slider" id="testimonialsContainer">
+        <!-- Testimonials loaded dynamically, fallback below -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Joining this gym was the best decision I ever made. Lost 30lbs in 4 months and gained so much confidence. The trainers truly care about your progress!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <strong>David Martinez</strong>
+              <span>Member since 2022 | Lost 30 lbs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"The yoga classes here are incredible. Sarah is an amazing instructor who makes everyone feel welcome regardless of their level. Best community ever!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <strong>Priya Patel</strong>
+              <span>Member since 2021 | Yoga Enthusiast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="testimonial-text">"State-of-the-art equipment, clean facility, and the most motivating atmosphere. I've tried many gyms but this one is truly different. Worth every penny!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <strong>Alex Thompson</strong>
+              <span>Member since 2023 | Bodybuilding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-nav">
+        <button class="testimonial-nav-btn" id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+        <div class="testimonial-dots" id="testimonialDots"></div>
+        <button class="testimonial-nav-btn" id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CTA SECTION ============== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready To Transform<br>Your Life?</h2>
+        <p>Join over 1,500 members who chose to invest in themselves. Your first week is on us.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">
+            <i class="fas fa-bolt"></i> Claim Free Trial
+          </button>
+          <a href="tel:+15551234567" class="btn btn-ghost btn-lg">
+            <i class="fas fa-phone"></i> Call Us: (555) 123-4567
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT / LOCATION ============== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">Find Us &<br><span class="gradient-text">Say Hello</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-cards">
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h4>Location</h4>
+            <p>123 Fitness Street<br>Los Angeles, CA 90001</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <h4>Hours</h4>
+            <p>Mon-Fri: 6AM - 10PM<br>Sat-Sun: 8AM - 8PM</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <h4>Phone</h4>
+            <p>(555) 123-4567</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <h4>Email</h4>
+            <p>hello@ironforge-gym.com</p>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form class="contact-form" id="contactForm">
+            <h3>Send Us a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" id="contactName" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="contactEmail" placeholder="Your Email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="text" id="contactSubject" placeholder="Subject">
+            </div>
+            <div class="form-group">
+              <textarea id="contactMessage" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fas fa-dumbbell"></i>
+            <span id="gym-name-footer">IRONFORGE</span>
+          </div>
+          <p class="footer-tagline">Transform Your Body. Transform Your Life.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#about">About Us</a>
+          <a href="#programs">Programs</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Reviews</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Programs</h4>
+          <a href="#">Strength Training</a>
+          <a href="#">HIIT</a>
+          <a href="#">Yoga</a>
+          <a href="#">Boxing</a>
+          <a href="#">CrossFit</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> <span id="gym-name-copyright">IronForge Gym</span>. All Rights Reserved.</p>
+        <p class="powered-by">Powered by <a href="https://gympro.com" target="_blank" rel="noopener">GymPro</a> 💪</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============== MODALS ============== -->
+  
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <div class="modal-header">
+        <i class="fas fa-dumbbell modal-icon"></i>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account</p>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <div class="form-group">
+          <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('loginModal','registerModal')">Join Now</a></p>
+      </form>
+      <div id="loginMessage" class="form-message"></div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal modal-lg">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <div class="modal-header">
+        <i class="fas fa-bolt modal-icon"></i>
+        <h2>Start Your Journey</h2>
+        <p>Create your free account</p>
+      </div>
+      <form id="registerForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regFirstName"><i class="fas fa-user"></i> First Name</label>
+            <input type="text" id="regFirstName" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="regLastName"><i class="fas fa-user"></i> Last Name</label>
+            <input type="text" id="regLastName" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="regEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPhone"><i class="fas fa-phone"></i> Phone</label>
+          <input type="tel" id="regPhone" placeholder="(555) 123-4567">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword"><i class="fas fa-lock"></i> Confirm</label>
+            <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regGender"><i class="fas fa-venus-mars"></i> Gender</label>
+          <select id="regGender">
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+            <option value="prefer-not-to-say">Prefer not to say</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-bullseye"></i> Fitness Goals</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" value="Weight Loss"> Weight Loss</label>
+            <label class="checkbox-label"><input type="checkbox" value="Muscle Building"> Muscle Building</label>
+            <label class="checkbox-label"><input type="checkbox" value="Flexibility"> Flexibility</label>
+            <label class="checkbox-label"><input type="checkbox" value="General Fitness"> General Fitness</label>
+            <label class="checkbox-label"><input type="checkbox" value="Stress Relief"> Stress Relief</label>
+          </div>
+        </div>
+        <label class="checkbox-label terms-label">
+          <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fas fa-bolt"></i> Create Account
+        </button>
+        <p class="modal-switch">Already a member? <a href="#" onclick="switchModal('registerModal','loginModal')">Sign In</a></p>
+      </form>
+      <div id="registerMessage" class="form-message"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard Modal -->
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="modal modal-xl">
+      <button class="modal-close" onclick="closeModal('dashboardModal')">&times;</button>
+      <div class="dashboard" id="dashboardContent">
+        <div class="dashboard-header">
+          <div>
+            <h2>Welcome back, <span id="dashUserName">Member</span>! 💪</h2>
+            <p>Keep pushing — you're doing great!</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="dash-stat-card">
+            <i class="fas fa-fire"></i>
+            <div>
+              <span class="dash-stat-number" id="dashStreak">0</span>
+              <span class="dash-stat-label">Day Streak</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <span class="dash-stat-number" id="dashCheckIns">0</span>
+              <span class="dash-stat-label">Total Check-ins</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <i class="fas fa-id-card"></i>
+            <div>
+              <span class="dash-stat-number" id="dashMembership">—</span>
+              <span class="dash-stat-label">Membership</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <button class="btn btn-primary btn-lg" id="checkInBtn" onclick="checkIn()">
+            <i class="fas fa-qrcode"></i> Check In
+          </button>
+          <button class="btn btn-outline btn-lg" id="checkOutBtn" onclick="checkOut()" style="display:none;">
+            <i class="fas fa-door-open"></i> Check Out
+          </button>
+        </div>
+
+        <div class="dashboard-enrolled">
+          <h3>My Enrolled Classes</h3>
+          <div id="enrolledClasses" class="enrolled-list">
+            <p class="empty-state">You haven't enrolled in any classes yet. <a href="#schedule" onclick="closeModal('dashboardModal')">Browse schedule</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/testimonials.js"></script>
+</body>
+</html>
